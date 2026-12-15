@@ -26,7 +26,7 @@ auth_player_group = os.environ["AUTHENTIK_PLAYERS_GROUP_UUID"]
 auth_admins_group = os.environ["AUTHENTIK_ADMINS_GROUP_UUID"]
 mc_username_attribute = os.environ["AUTHENTIK_MC_USERNAME_ATTRIBUTE"]
 # ===
-rint(f"({datetime.datetime.now()})[INFO] LOADED ENV VARS")
+print(f"({datetime.datetime.now()})[INFO] LOADED ENV VARS")
 
 auth_player_group_uid = UUID(auth_player_group)
 auth_admin_group_uid = UUID(auth_admins_group)
