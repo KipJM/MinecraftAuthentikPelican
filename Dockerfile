@@ -1,4 +1,4 @@
-FROM python:3.15
+FROM python:3.15-alpine
 LABEL authors="Kip"
 
 ADD main.py .
