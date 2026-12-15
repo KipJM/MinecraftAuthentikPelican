@@ -1,4 +1,4 @@
-TBA (Release branch)
+TBA (Release branch 1)
 
 # Compose
 - `REFRESH_SECONDS` (default 60)
