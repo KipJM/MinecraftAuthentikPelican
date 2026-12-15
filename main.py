@@ -156,9 +156,12 @@ def update():
     for player in whitelist:
         if player["name"] not in player_usernames:
             whitelist_remove.append(player["name"])
+        elif player["name"] in player_usernames: # prevent log spam
+            player_usernames.remove(player["name"])
 
     for user in player_usernames:
         send_command(f"whitelist add {user}")
+
     for user in whitelist_remove:
         send_command(f"whitelist remove {user}")
     # ==
@@ -169,7 +172,9 @@ def update():
     for player in ops:
         if player["level"] == op_level and player["name"] not in admin_usernames:
             ops_remove.append(player["name"])
-        if player["name"] in admin_usernames and player["level"] != op_level:
+        elif player["level"] == op_level and player["name"] in admin_usernames: # prevent log spam
+            admin_usernames.remove(player["name"])
+        elif player["name"] in admin_usernames and player["level"] != op_level:
             admin_usernames.remove(player["name"])
 
     for user in admin_usernames:
