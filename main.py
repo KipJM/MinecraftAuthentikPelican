@@ -59,7 +59,7 @@ def get_users_recursive(uuid: UUID, past=None) -> set:
             result = api_instance.core_groups_retrieve(group_uuid=uuid, include_children=True, include_users=True, _request_timeout=30)
         except ApiException as e:
             print(f"({datetime.datetime.now()})[ERR] AUTHENTIK TIMEOUT/ERROR, exit ({e})")
-            return past
+            raise e
 
     for user in result.users:
         past.add(user)
@@ -146,6 +146,7 @@ def update():
 
     except ApiException as e:
         print(f"({datetime.datetime.now()})[ERR] AUTHENTIK ERROR, exit ({e})")
+        return
 
     print(f"({datetime.datetime.now()})[DEBUG] players: {player_usernames}")
     print(f"({datetime.datetime.now()})[DEBUG] admins: {admin_usernames}")
@@ -186,5 +187,8 @@ def update():
     print(f"({datetime.datetime.now()})[INFO] UPDATE LOOP DONE. BACK TO SLEEP")
 
 while True:
-    update()
+    try:
+        update()
+    except Exception as e:
+        print(f"({datetime.datetime.now()})[ERR] UPDATE FAILED. BACK TO SLEEP FOR NEXT LOOP ({e})")
     time.sleep(refresh_seconds)
