@@ -161,10 +161,10 @@ def update():
             player_usernames.remove(player["name"])
 
     for user in player_usernames:
-        send_command(f"easywhitelist add {user}")
+        send_command(f"whitelist add {user}")
 
     for user in whitelist_remove:
-        send_command(f"easywhitelist remove {user}")
+        send_command(f"whitelist remove {user}")
     # ==
 
     # == OPS
@@ -179,9 +179,9 @@ def update():
             admin_usernames.remove(player["name"])
 
     for user in admin_usernames:
-        send_command(f"easyop {user}")
+        send_command(f"op {user}")
     for user in ops_remove:
-        send_command(f"easydeop {user}")
+        send_command(f"deop {user}")
     # ==
 
     print(f"({datetime.datetime.now()})[INFO] UPDATE LOOP DONE. BACK TO SLEEP")
